@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Courses
  * Description: Digital course management plugin. Presents courses with YouTube-embedded lessons and controls per-user access. No payment processing included.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      Onyx WP
  * License:     GPL-2.0-or-later
  * Text Domain: courses
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * @since 1.0.0
  * @var string
  */
-define( 'COURSES_VERSION', '1.0.0' );
+define( 'COURSES_VERSION', '1.1.0' );
 
 /**
  * Absolute path to the plugin directory (with trailing slash).
@@ -45,6 +45,7 @@ require_once COURSES_PATH . 'inc/class-course-meta.php';
 require_once COURSES_PATH . 'inc/class-course-access.php';
 require_once COURSES_PATH . 'inc/class-course-admin.php';
 require_once COURSES_PATH . 'inc/class-course-frontend.php';
+require_once COURSES_PATH . 'inc/class-course-woocommerce.php';
 
 add_action( 'plugins_loaded', 'courses_init' );
 
@@ -59,6 +60,7 @@ function courses_init() {
 	Courses_Access::init();
 	Courses_Admin::init();
 	Courses_Frontend::init();
+	Courses_WooCommerce::init();
 }
 
 register_activation_hook( __FILE__, 'courses_activate' );
