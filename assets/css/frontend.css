@@ -12,6 +12,7 @@
    Shared Layout
    ============================================================================= */
 
+#header,
 .courses-single,
 .courses-no-access {
 	max-width: 900px;
@@ -40,7 +41,10 @@
    ============================================================================= */
 
 .courses-header {
-	margin-bottom: 20px;
+	max-width: 900px;
+	margin: 0 auto 20px;
+	padding: 24px 20px;
+	box-sizing: border-box;
 }
 
 .courses-title {

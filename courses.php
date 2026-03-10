@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Courses
  * Description: Digital course management plugin. Presents courses with YouTube-embedded lessons and controls per-user access. No payment processing included.
- * Version:     1.1.0
+ * Version:     1.1.1
  * Author:      Onyx WP
  * License:     GPL-2.0-or-later
  * Text Domain: courses
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * @since 1.0.0
  * @var string
  */
-define( 'COURSES_VERSION', '1.1.0' );
+define( 'COURSES_VERSION', '1.1.1' );
 
 /**
  * Absolute path to the plugin directory (with trailing slash).
