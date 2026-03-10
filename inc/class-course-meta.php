@@ -287,7 +287,7 @@ class Courses_Meta {
 				);
 			}
 
-			update_post_meta( $post_id, '_course_lessons', wp_json_encode( $lessons ) );
+			update_post_meta( $post_id, '_course_lessons', wp_json_encode( $lessons, JSON_UNESCAPED_UNICODE ) );
 		}
 	}
 }

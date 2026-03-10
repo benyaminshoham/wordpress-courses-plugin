@@ -13,7 +13,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Enqueue the frontend stylesheet manually since template_include never fires.
+// Enqueue the frontend stylesheet manually — wp_enqueue_scripts has already
+// fired by the time template_redirect runs, so we enqueue directly here.
+// This is safe because get_header() → wp_head() fires after this point.
 wp_enqueue_style(
 	'courses-frontend',
 	COURSES_URL . 'assets/css/frontend.css',
@@ -22,29 +24,35 @@ wp_enqueue_style(
 );
 
 get_header();
-?>
 
-<div class="courses-no-access">
+// Call the_post() to set up the loop context so template tags work correctly.
+if ( have_posts() ) :
+	the_post();
+	?>
 
-	<?php // ── Blurred teaser thumbnail ── ?>
-	<?php if ( has_post_thumbnail() ) : ?>
-		<div class="courses-no-access-thumbnail">
-			<?php the_post_thumbnail( 'large' ); ?>
-		</div>
-	<?php endif; ?>
+	<div class="courses-no-access">
 
-	<div class="courses-no-access-content">
+		<?php // ── Blurred teaser thumbnail ── ?>
+		<?php if ( has_post_thumbnail() ) : ?>
+			<div class="courses-no-access-thumbnail">
+				<?php the_post_thumbnail( 'large' ); ?>
+			</div>
+		<?php endif; ?>
 
-		<h1 class="courses-no-access-title"><?php the_title(); ?></h1>
+		<div class="courses-no-access-content">
 
-		<div class="courses-no-access-message">
-			<p>
-				<?php esc_html_e( "You don't have access to this course.", 'courses' ); ?>
-			</p>
-		</div>
+			<h1 class="courses-no-access-title"><?php the_title(); ?></h1>
 
-	</div><!-- .courses-no-access-content -->
+			<div class="courses-no-access-message">
+				<p>
+					<?php esc_html_e( "You don't have access to this course.", 'courses' ); ?>
+				</p>
+			</div>
 
-</div><!-- .courses-no-access -->
+		</div><!-- .courses-no-access-content -->
+
+	</div><!-- .courses-no-access -->
+
+<?php endif; ?>
 
 <?php get_footer(); ?>
