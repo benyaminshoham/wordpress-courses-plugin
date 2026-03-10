@@ -1,0 +1,204 @@
+/**
+ * Courses Plugin — Admin Styles
+ *
+ * Styles for the Course Details, Lessons, and Allowed Users meta boxes
+ * on the course edit screen.
+ *
+ * @package Courses
+ * @since   1.0.0
+ */
+
+/* =============================================================================
+   Lessons Repeater
+   ============================================================================= */
+
+#courses-lessons-list {
+	margin-bottom: 12px;
+}
+
+.courses-lesson-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	background: #f9f9f9;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 10px;
+	margin-bottom: 8px;
+	cursor: default;
+}
+
+/* Drag handle */
+.courses-lesson-handle {
+	cursor: grab;
+	color: #aaa;
+	padding-top: 6px;
+	flex-shrink: 0;
+	line-height: 1;
+}
+
+.courses-lesson-handle:active {
+	cursor: grabbing;
+}
+
+.courses-lesson-handle .dashicons {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+/* Fields column */
+.courses-lesson-fields {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0; /* prevent overflow */
+}
+
+.courses-lesson-fields .widefat {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.courses-lesson-fields textarea {
+	resize: vertical;
+}
+
+/* Remove button */
+.courses-lesson-row .button.courses-remove-lesson {
+	flex-shrink: 0;
+	align-self: flex-start;
+	margin-top: 2px;
+}
+
+/* Sortable placeholder */
+.courses-lesson-row.ui-sortable-placeholder {
+	background: #e8f0fe;
+	border: 2px dashed #6c8ebf;
+	visibility: visible !important;
+}
+
+/* Dragging ghost */
+.ui-sortable-helper.courses-lesson-row {
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+	background: #fff;
+	border-color: #999;
+}
+
+/* =============================================================================
+   Allowed Users Meta Box
+   ============================================================================= */
+
+#courses-allowed-users-wrap .description {
+	margin-bottom: 8px;
+}
+
+/* Search input + dropdown container */
+#courses-user-search-wrap {
+	position: relative;
+	margin-bottom: 10px;
+}
+
+/* Results dropdown */
+#courses-user-search-results {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-top: none;
+	border-radius: 0 0 3px 3px;
+	max-height: 200px;
+	overflow-y: auto;
+	z-index: 9999;
+	display: none;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.courses-search-result-item {
+	padding: 7px 10px;
+	cursor: pointer;
+	font-size: 13px;
+	line-height: 1.4;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.courses-search-result-item:last-child {
+	border-bottom: none;
+}
+
+.courses-search-result-item:hover,
+.courses-search-result-item:focus {
+	background: #f0f6ff;
+	outline: none;
+}
+
+.courses-search-no-results {
+	padding: 8px 10px;
+	font-size: 13px;
+	color: #777;
+	font-style: italic;
+}
+
+/* Allowed users list */
+#courses-allowed-users-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#courses-allowed-users-list li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 2px;
+	border-bottom: 1px solid #eee;
+	font-size: 13px;
+}
+
+#courses-allowed-users-list li:last-child {
+	border-bottom: none;
+}
+
+.courses-user-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.courses-user-name small {
+	color: #888;
+	margin-left: 4px;
+}
+
+/* Remove user button */
+.courses-remove-user.button-link {
+	flex-shrink: 0;
+	margin-left: 8px;
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	text-decoration: none;
+	border: none;
+	background: none;
+	cursor: pointer;
+	padding: 0 2px;
+}
+
+.courses-remove-user.button-link:hover {
+	color: #dc3232;
+}
+
+/* Empty state hint */
+#courses-allowed-users-list:empty::after {
+	content: attr(data-empty);
+	display: block;
+	padding: 8px 0;
+	font-size: 13px;
+	color: #999;
+	font-style: italic;
+}

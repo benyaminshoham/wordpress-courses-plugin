@@ -1,0 +1,10 @@
+# OS
+.DS_Store
+
+# WordPress
+*.log
+wp-config.php
+
+# Node / build artifacts
+node_modules/
+vendor/

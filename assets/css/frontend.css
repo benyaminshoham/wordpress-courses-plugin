@@ -1,0 +1,198 @@
+/**
+ * Courses Plugin — Frontend Styles
+ *
+ * Styles for the single course page (authorized view) and the no-access page.
+ * All selectors are scoped to .courses-* classes to avoid conflicts with themes.
+ *
+ * @package Courses
+ * @since   1.0.0
+ */
+
+/* =============================================================================
+   Shared Layout
+   ============================================================================= */
+
+.courses-single,
+.courses-no-access {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 24px 20px;
+	box-sizing: border-box;
+}
+
+/* =============================================================================
+   Course Thumbnail
+   ============================================================================= */
+
+.courses-thumbnail {
+	margin-bottom: 28px;
+}
+
+.courses-thumbnail img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+
+/* =============================================================================
+   Course Header
+   ============================================================================= */
+
+.courses-header {
+	margin-bottom: 20px;
+}
+
+.courses-title {
+	margin: 0 0 10px;
+	font-size: 2em;
+	line-height: 1.25;
+}
+
+.courses-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	font-size: 14px;
+	color: #666;
+}
+
+.courses-instructor,
+.courses-lesson-count {
+	display: inline-flex;
+	align-items: center;
+}
+
+/* =============================================================================
+   Course Description
+   ============================================================================= */
+
+.courses-description {
+	margin-bottom: 36px;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+/* =============================================================================
+   Lessons Section
+   ============================================================================= */
+
+.courses-lessons {
+	margin-top: 8px;
+}
+
+.courses-lessons-heading {
+	font-size: 1.4em;
+	border-bottom: 2px solid #eee;
+	padding-bottom: 10px;
+	margin-bottom: 28px;
+}
+
+.courses-lesson {
+	margin-bottom: 48px;
+	padding-bottom: 40px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.courses-lesson:last-child {
+	border-bottom: none;
+}
+
+.courses-lesson-title {
+	font-size: 1.2em;
+	margin: 0 0 14px;
+}
+
+/* =============================================================================
+   Responsive YouTube Embed (16:9)
+   ============================================================================= */
+
+.courses-video-wrap {
+	position: relative;
+	width: 100%;
+	padding-bottom: 56.25%; /* 16:9 ratio */
+	height: 0;
+	overflow: hidden;
+	border-radius: 6px;
+	background: #000;
+	margin-bottom: 16px;
+}
+
+.courses-video-wrap iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+/* =============================================================================
+   Lesson Description
+   ============================================================================= */
+
+.courses-lesson-description {
+	font-size: 15px;
+	line-height: 1.7;
+	color: #444;
+}
+
+.courses-lesson-description p:first-child {
+	margin-top: 0;
+}
+
+.courses-lesson-description p:last-child {
+	margin-bottom: 0;
+}
+
+/* =============================================================================
+   No Access Page
+   ============================================================================= */
+
+.courses-no-access-thumbnail {
+	position: relative;
+	margin-bottom: 28px;
+}
+
+.courses-no-access-thumbnail img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	filter: blur(6px);
+	opacity: 0.55;
+}
+
+.courses-no-access-content {
+	text-align: center;
+	padding: 40px 20px;
+}
+
+.courses-no-access-title {
+	font-size: 2em;
+	margin: 0 0 16px;
+}
+
+.courses-no-access-message {
+	font-size: 18px;
+	color: #555;
+}
+
+.courses-no-access-message p {
+	margin: 0;
+}
+
+/* =============================================================================
+   Responsive Adjustments
+   ============================================================================= */
+
+@media ( max-width: 640px ) {
+	.courses-title,
+	.courses-no-access-title {
+		font-size: 1.5em;
+	}
+
+	.courses-meta {
+		gap: 10px;
+	}
+}
